@@ -4,79 +4,94 @@
   <title>Scam Link 😈</title>
   <style>
     body {
-      background: linear-gradient(to bottom right, #ffafbd, #ffc3a0);
-      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Georgia', serif;
       text-align: center;
       padding-top: 70px;
-      color: #4b1c1c;
+      color: #4a0e1a;
       overflow: hidden;
     }
-    h1 { font-size: 42px; }
-    h2 { font-size: 30px; }
-    p { font-size: 18px; }
+
+    h1 { font-size: 44px; }
+    h2 { font-size: 32px; }
+    p  { font-size: 20px; }
 
     button {
-      padding: 14px 28px;
-      font-size: 18px;
-      border-radius: 30px;
+      padding: 16px 36px;
+      font-size: 20px;
+      border-radius: 40px;
       border: none;
       cursor: pointer;
-      margin: 15px;
+      margin: 20px;
       background-color: #ff4d6d;
       color: white;
-      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      transition: transform 0.2s ease;
     }
 
     button:hover {
       transform: scale(1.1);
     }
 
+    #noBtn {
+      position: absolute;
+    }
+
     .heart {
       position: absolute;
-      color: rgba(255,255,255,0.7);
       font-size: 24px;
       animation: float 6s linear infinite;
+      opacity: 0.85;
     }
 
     @keyframes float {
       from { transform: translateY(100vh); }
-      to { transform: translateY(-10vh); }
+      to   { transform: translateY(-10vh); }
     }
   </style>
 </head>
 
 <body>
   <h1>🚨 Scam Link 🚨</h1>
-  <p>You really clicked this? 😏</p>
+  <p>Too late… you’ve already fallen for it 😌</p>
 
+  <h2>Hey <span style="color:#ff3366;">ADITI</span> 💕</h2>
   <h2>Will you be my Valentine? 💖</h2>
-  <p>I promise this is the cutest scam you’ll ever fall for 😌</p>
+
+  <p>
+    I promise laughter, warmth,<br>
+    and a Valentine who’s completely into you 😏
+  </p>
 
   <button onclick="yesClicked()">YES 💘</button>
-  <button id="noBtn" onclick="runAway()">No 🙄</button>
+  <button id="noBtn">No 🙄</button>
 
   <script>
+    // YES clicked 💖
     function yesClicked() {
       document.body.innerHTML =
-        "<h1>YAY 😍</h1><p>I knew you couldn’t resist 💕<br>See you on Valentine’s Day 💐</p>";
+        "<h1>YAYYY 😍💐</h1>" +
+        "<p>You just made my heart very happy 💕<br>" +
+        "Valentine’s Day is officially ours 😌</p>";
     }
 
-    function runAway() {
-      const btn = document.getElementById("noBtn");
-      btn.style.position = "absolute";
-      btn.style.left = Math.random() * 80 + "%";
-      btn.style.top = Math.random() * 80 + "%";
-    }
+    // NO button impossible 😈
+    const noBtn = document.getElementById("noBtn");
+    document.addEventListener("mousemove", () => {
+      noBtn.style.left = Math.random() * 80 + "%";
+      noBtn.style.top  = Math.random() * 80 + "%";
+    });
 
+    // Floating hearts 💕
     setInterval(() => {
       const heart = document.createElement("div");
       heart.className = "heart";
       heart.innerHTML = "💖";
       heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.fontSize = Math.random() * 20 + 18 + "px";
       document.body.appendChild(heart);
       setTimeout(() => heart.remove(), 6000);
-    }, 400);
+    }, 300);
   </script>
 </body>
 </html>
