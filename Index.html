@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scam Link 😈</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ffafbd, #ffc3a0);
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      padding-top: 70px;
+      color: #4b1c1c;
+      overflow: hidden;
+    }
+    h1 { font-size: 42px; }
+    h2 { font-size: 30px; }
+    p { font-size: 18px; }
+
+    button {
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      margin: 15px;
+      background-color: #ff4d6d;
+      color: white;
+      position: relative;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.7);
+      font-size: 24px;
+      animation: float 6s linear infinite;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>🚨 Scam Link 🚨</h1>
+  <p>You really clicked this? 😏</p>
+
+  <h2>Will you be my Valentine? 💖</h2>
+  <p>I promise this is the cutest scam you’ll ever fall for 😌</p>
+
+  <button onclick="yesClicked()">YES 💘</button>
+  <button id="noBtn" onclick="runAway()">No 🙄</button>
+
+  <script>
+    function yesClicked() {
+      document.body.innerHTML =
+        "<h1>YAY 😍</h1><p>I knew you couldn’t resist 💕<br>See you on Valentine’s Day 💐</p>";
+    }
+
+    function runAway() {
+      const btn = document.getElementById("noBtn");
+      btn.style.position = "absolute";
+      btn.style.left = Math.random() * 80 + "%";
+      btn.style.top = Math.random() * 80 + "%";
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 400);
+  </script>
+</body>
+</html>
